@@ -9,5 +9,5 @@ export default defineConfig({
   site: process.env.SITE_URL || 'https://aohai.pages.dev',
   base,
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  build: { format: 'directory', assets: 'assets' },
 });
