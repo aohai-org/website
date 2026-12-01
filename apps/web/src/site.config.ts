@@ -123,7 +123,7 @@ export const site = {
      * GitHub repo (owner/name) where feedback becomes an issue. Reviewers
      * need a GitHub account; leave empty to offer email/WhatsApp only.
      */
-    githubRepo: 'aohai-org/website',
+    githubRepo: '', // switched off for now; set to 'aohai-org/website' to offer GitHub issues
     /** Label added to feedback issues (applied only for repo collaborators). */
     githubLabel: 'review-feedback',
     /** WhatsApp number that receives feedback, international format, digits only. */
