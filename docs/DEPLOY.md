@@ -1,5 +1,20 @@
 # Deployment
 
+## Temporary review site (GitHub Pages)
+
+Until Cloudflare Pages is ready, `.github/workflows/review-site.yml` publishes
+the site to `https://aohai-org.github.io/website/` on every push to `main`,
+with the "Suggest a change" button switched on.
+
+1. The repo must be **public** (GitHub Pages is free only for public repos).
+2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Push to `main`. The Actions tab shows the run; the link appears on it.
+
+The contact form cannot send from GitHub Pages. Delete the workflow once the
+site moves to Cloudflare.
+
+## Production (Cloudflare Pages)
+
 The site is hosted on **Cloudflare Pages**: free, fast in Nigeria, builds on
 every push, and runs the contact-form function. Until the domain is ready it
 lives at `https://<project>.pages.dev`.
