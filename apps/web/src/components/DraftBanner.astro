@@ -1,0 +1,37 @@
+---
+/**
+ * Shown on review builds only (site.review.enabled), never in production.
+ * Tells reviewers this is a draft and which version they are looking at.
+ * Internal tool, so the copy is not translated.
+ */
+import { site } from '../site.config';
+import { buildLabel } from '../build-info';
+---
+
+{
+  site.review.enabled && (
+    <div class="draft-banner" role="note">
+      <div class="wrap">
+        <strong>Draft for review.</strong> Not the live website. <span class="ver">{buildLabel}</span>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .draft-banner {
+    background: #b4500f;
+    color: #fff;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    padding-block: 0.5rem;
+  }
+  .ver {
+    opacity: 0.92;
+  }
+  @media (max-width: 40rem) {
+    .ver {
+      display: block;
+    }
+  }
+</style>

@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import QuickExit from '../components/QuickExit.astro';
 import ReviewFeedback from '../components/ReviewFeedback.astro';
+import DraftBanner from '../components/DraftBanner.astro';
 
 interface Props {
   locale: string;
@@ -46,6 +47,7 @@ const themeVars = `:root{--c-primary:${c.primary};--c-ink:${c.ink};--c-accent:${
   </head>
   <body class:list={{ 'review-mode': site.review.enabled }}>
     <a class="skip" href="#main">{d.nav.skip}</a>
+    <DraftBanner />
     <Header locale={locale} />
     <main id="main">
       <slot />

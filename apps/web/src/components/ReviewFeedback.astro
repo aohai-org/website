@@ -6,6 +6,7 @@
  * is not translated.
  */
 import { site } from '../site.config';
+import { buildLabel } from '../build-info';
 const { whatsapp, email } = site.review;
 ---
 
@@ -15,12 +16,13 @@ const { whatsapp, email } = site.review;
       <button class="rf-open" type="button" aria-haspopup="dialog">
         Suggest a change
       </button>
-      <dialog class="rf" aria-labelledby="rf-title" data-whatsapp={whatsapp} data-email={email}>
+      <dialog class="rf" aria-labelledby="rf-title" data-whatsapp={whatsapp} data-email={email} data-build={buildLabel}>
         <form method="dialog" class="rf-form">
           <h2 id="rf-title">Suggest a change</h2>
           <p class="rf-where">
             Page: <strong data-rf-page></strong> <br />
-            Section: <strong data-rf-section></strong>
+            Section: <strong data-rf-section></strong> <br />
+            {buildLabel}
           </p>
           <div class="field">
             <label for="rf-name">Your name</label>
@@ -99,6 +101,7 @@ const { whatsapp, email } = site.review;
         `Section: ${sectionEl.textContent}`,
         `Link: ${location.href}`,
         `Screen: ${window.innerWidth}×${window.innerHeight}`,
+        dialog.dataset.build!,
         '',
         comment,
       ].join('\n');

@@ -54,8 +54,12 @@ content shows a dashed note. Turn it off before launch.
 
 Builds with `PUBLIC_REVIEW_MODE=true` show a **Suggest a change** button on
 every page. Reviewers write a comment and send it by WhatsApp or email,
-together with the page and section they were reading. Leave the variable unset
-for the public site.
+together with the page and section they were reading. A banner at the top of
+every page marks the site as a draft and shows which version it is, e.g.
+"Version 0.1.0, build 14 (8eae27e), 1 Dec 2026, 14:05". The build number and
+commit come from GitHub Actions automatically; raise `version` in
+`apps/web/package.json` for bigger milestones. Leave the variable unset for the
+public site and neither the banner nor the button appears.
 
 See [docs/DEPLOY.md](docs/DEPLOY.md) for hosting and
 [docs/LAUNCH-CHECKLIST.md](docs/LAUNCH-CHECKLIST.md) for what is still needed.
