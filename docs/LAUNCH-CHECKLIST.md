@@ -40,6 +40,13 @@ lists the placeholder values that remain in `site.config.ts`.
       verified, then `CONTACT_TO`, `CONTACT_FROM`, `RESEND_API_KEY` on Cloudflare.
 - [ ] Agree who reads messages marked "I need help" and how fast they reply.
 
+## Events and staff area
+
+- [ ] Cloudflare D1 database created and migrated (docs/DEPLOY.md).
+- [ ] Cloudflare Access set up; first admin signed in.
+- [ ] Staff added with the right roles (admin or event lead).
+- [ ] Agree how long sign-up data is kept (default: 30 days after each event).
+
 ## Switch-off before launch
 
 - [ ] `showPlaceholderNotes: false`

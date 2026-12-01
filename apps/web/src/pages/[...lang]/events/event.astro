@@ -1,0 +1,16 @@
+---
+/** Event detail. The event is chosen by ?e=<slug> and loaded in the browser. */
+import Base from '../../../layouts/Base.astro';
+import EventDetail from '../../../components/events/EventDetail';
+import { t, localePaths } from '../../../i18n';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const d = t(locale).events;
+---
+
+<Base locale={locale} title={d.title}>
+  <div class="wrap section">
+    <EventDetail client:load locale={locale} />
+  </div>
+</Base>

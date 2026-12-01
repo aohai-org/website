@@ -1,0 +1,28 @@
+---
+/**
+ * Staff area. Protected by Cloudflare Access (see docs/DEPLOY.md); the API
+ * checks every request again, so this page holds no data of its own.
+ */
+import '../../styles/global.css';
+import '../../styles/admin.css';
+import AdminApp from '../../components/admin/AdminApp';
+import { site } from '../../site.config';
+
+const c = site.theme.colors;
+const themeVars = `:root{--c-primary:${c.primary};--c-ink:${c.ink};--c-accent:${c.accent};--c-accent-text:${c.accentText};--c-paper:${c.paper};--c-mist:${c.mist};}`;
+---
+
+<!doctype html>
+<html lang="en-NG">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Staff area | {site.shortName}</title>
+    <link rel="icon" type="image/png" href={`${import.meta.env.BASE_URL}brand/icon-32.png`} />
+    <style set:html={themeVars}></style>
+  </head>
+  <body>
+    <AdminApp client:only="preact" />
+  </body>
+</html>

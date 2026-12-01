@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PhotoSlot from '../../components/PhotoSlot.astro';
+import EventsList from '../../components/events/EventsList';
 import { t, href, localePaths } from '../../i18n';
 
 export const getStaticPaths = localePaths;
@@ -59,6 +60,12 @@ const base = import.meta.env.BASE_URL;
       <p><a href={href(locale, '/about/#objectives')}>{h.workLink}</a></p>
     </div>
   </section>
+
+  <div class="home-events">
+    <div class="wrap">
+      <EventsList client:visible locale={locale} limit={3} />
+    </div>
+  </div>
 
   <section class="section help">
     <div class="wrap">
@@ -214,6 +221,9 @@ const base = import.meta.env.BASE_URL;
 
   .help {
     background: var(--c-mist);
+  }
+  .home-events :global(.events-list) {
+    padding-bottom: var(--section);
   }
   .steps {
     list-style: none;

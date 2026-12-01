@@ -14,6 +14,7 @@ const links = [
   { path: '/what-we-do/', label: d.nav.work },
   { path: '/get-help/', label: d.nav.help },
   { path: '/get-involved/', label: d.nav.involved },
+  { path: '/events/', label: d.nav.events },
   { path: '/news/', label: d.nav.news },
   { path: '/contact/', label: d.nav.contact },
 ];
@@ -139,7 +140,7 @@ const isCurrent = (p: string) => current === p || (p !== '/' && current.startsWi
     display: none;
   }
 
-  @media (max-width: 62rem) {
+  @media (max-width: 76rem) {
     .brand-long {
       display: none;
     }

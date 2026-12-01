@@ -7,17 +7,23 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "db:migrate:local": "wrangler d1 migrations apply aohai --local",
+    "db:migrate:remote": "wrangler d1 migrations apply aohai --remote",
+    "dev:full": "astro build && wrangler pages dev --port 8788"
   },
   "dependencies": {
     "@aohai/mailer": "workspace:*",
+    "@astrojs/preact": "^6.1.6",
     "@fontsource-variable/archivo": "^5.3.0",
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "preact": "^11.2.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@cloudflare/workers-types": "^5.20261129.1",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "wrangler": "^4.170.0"
   }
 }

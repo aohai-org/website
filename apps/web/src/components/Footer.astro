@@ -17,6 +17,7 @@ const explore = [
   { path: '/what-we-do/', label: d.nav.work },
   { path: '/get-help/', label: d.nav.help },
   { path: '/get-involved/', label: d.nav.involved },
+  { path: '/events/', label: d.nav.events },
   { path: '/donate/', label: d.nav.donate },
   { path: '/news/', label: d.nav.news },
 ];
@@ -86,7 +87,7 @@ const tel = site.contact.phone.replace(/[^\d+]/g, '');
   }
   .grid {
     display: grid;
-    grid-template-columns: 1.4fr 1fr 1.2fr 0.8fr;
+    grid-template-columns: 1.4fr 1fr 1.2fr auto;
     gap: 2.5rem;
   }
   .about img {

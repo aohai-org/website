@@ -1,0 +1,16 @@
+# Cloudflare Pages project. Used by `wrangler pages dev` locally and by
+# Cloudflare when it builds from GitHub.
+name = "aohai"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-06-01"
+
+[vars]
+# Days after an event ends before its RSVPs and volunteers are deleted.
+RETENTION_DAYS = "30"
+
+# Events database. Create it with `wrangler d1 create aohai` and paste the id.
+[[d1_databases]]
+binding = "DB"
+database_name = "aohai"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

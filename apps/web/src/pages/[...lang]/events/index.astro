@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import EventsList from '../../../components/events/EventsList';
+import { t, localePaths } from '../../../i18n';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const d = t(locale).events;
+---
+
+<Base locale={locale} title={d.title} description={d.intro}>
+  <PageHead title={d.title} intro={d.intro} />
+  <div class="wrap section">
+    <EventsList client:load locale={locale} showPast />
+  </div>
+</Base>

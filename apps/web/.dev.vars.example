@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local development (never commit .dev.vars).
+ENVIRONMENT=development
+# Pretend to be this staff member in the local staff area.
+DEV_STAFF_EMAIL=admin@example.org
+BOOTSTRAP_ADMIN_EMAIL=admin@example.org
+MAIL_PROVIDER=console
+CONTACT_TO=inbox@example.org
+CONTACT_FROM=AOHAI website <web@example.org>

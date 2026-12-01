@@ -9,7 +9,9 @@ apps/web/            Astro site (static) + Cloudflare Pages Functions
   src/site.config.ts   name, colours, contact details, socials, bank, Paystack key
   src/i18n/en.ts       all English copy (translate by copying this file)
   src/content/news/    news posts in Markdown, one folder per language
-  functions/api/       server endpoints (contact form)
+  functions/api/       server endpoints: contact form, events, sign-ups, staff API
+  migrations/          database tables (Cloudflare D1)
+  src/pages/admin/     staff area (events, volunteers, staff, activity)
 packages/mailer/     email sending, one adapter per provider
 scripts/             maintenance scripts
 docs/                deployment and launch notes
@@ -36,6 +38,7 @@ Requires Node 22 and pnpm 10.
 | Any wording on the site | `apps/web/src/i18n/en.ts` |
 | Logo | replace files in `apps/web/public/brand/` |
 | Add a news post | new `.md` file in `apps/web/src/content/news/en/` (see `_example.md`) |
+| Add or change an event | the staff area at `/admin/`, no code needed |
 
 ## Adding a language
 

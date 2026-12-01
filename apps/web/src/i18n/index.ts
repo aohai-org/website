@@ -33,7 +33,7 @@ export function href(locale: string, path: string): string {
 export function stripLocale(pathname: string): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   let p = pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
-  for (const { code } of site.i18n.locales) {
+  for (const { code } of site.i18n.locales as readonly { code: string }[]) {
     if (code !== defaultLocale && (p === `/${code}` || p.startsWith(`/${code}/`))) {
       p = p.slice(code.length + 1) || '/';
     }

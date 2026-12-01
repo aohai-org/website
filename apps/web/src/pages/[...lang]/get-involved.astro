@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import SocialIcon from '../../components/SocialIcon.astro';
+import PersonForm from '../../components/events/PersonForm';
 import { site } from '../../site.config';
 import { t, href, localePaths } from '../../i18n';
 
@@ -12,7 +13,7 @@ const d = t(locale);
 const g = d.involved;
 
 const target: Record<string, string> = {
-  volunteer: href(locale, '/contact/?topic=volunteer'),
+  volunteer: '#volunteer',
   partner: href(locale, '/contact/?topic=partner'),
   donate: href(locale, '/donate/'),
 };
@@ -49,6 +50,17 @@ const target: Record<string, string> = {
       }
     </ul>
   </div>
+
+  <section class="section volunteer" id="volunteer" aria-labelledby="volunteer-h">
+    <div class="wrap vol-grid">
+      <div>
+        <h2 id="volunteer-h">{d.volunteer.heading}</h2>
+        <p>{d.volunteer.intro}</p>
+        <p><a href={href(locale, '/events/')}>{d.events.homeAll}</a></p>
+      </div>
+      <PersonForm client:visible locale={locale} endpoint="volunteer" submitLabel={d.events.volunteerSubmit} doneText={d.volunteer.done} withNote idPrefix="gv" />
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -82,7 +94,22 @@ const target: Record<string, string> = {
   .cap {
     text-transform: capitalize;
   }
+  .volunteer {
+    background: var(--c-mist);
+  }
+  .vol-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .vol-grid h2 {
+    font-size: var(--step-2);
+  }
   @media (max-width: 46rem) {
+    .vol-grid {
+      grid-template-columns: 1fr;
+    }
     .ways {
       grid-template-columns: 1fr;
     }

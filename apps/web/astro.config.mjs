@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import preact from '@astrojs/preact';
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
@@ -29,6 +30,7 @@ export default defineConfig({
   site: process.env.SITE_URL || 'https://aohai.pages.dev',
   base,
   trailingSlash: 'always',
+  integrations: [preact()],
   build: { format: 'directory', assets: 'assets' },
   vite: {
     define: { 'import.meta.env.BUILD_INFO': JSON.stringify(build) },
