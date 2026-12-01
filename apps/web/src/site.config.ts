@@ -68,10 +68,11 @@ export const site = {
     hours: 'Monday to Friday, 9am to 5pm',
   },
 
+  /** Profiles with an empty url are hidden. */
   socials: [
-    { network: 'facebook', url: 'https://facebook.com/' },
-    { network: 'instagram', url: 'https://instagram.com/' },
-    { network: 'x', url: 'https://x.com/' },
+    { network: 'facebook', url: '' },
+    { network: 'instagram', url: '' },
+    { network: 'x', url: '' },
   ] as { network: SocialNetwork; url: string }[],
 
   registration: {

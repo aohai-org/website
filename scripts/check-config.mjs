@@ -11,7 +11,7 @@ const patterns = [
   [/0000/, 'placeholder number'],
   [/'Bank name'/, 'placeholder bank'],
   [/Office address/, 'placeholder address'],
-  [/https:\/\/(facebook|instagram|x)\.com\/'/, 'social link without a profile'],
+  [/url: ''/, 'social profile not set (hidden)'],
   [/paystackPublicKey: ''/, 'Paystack public key not set'],
   [/showPlaceholderNotes: true/, 'placeholder notes are switched on'],
   [/url: 'https:\/\/aohai\.pages\.dev'/, 'site URL is the preview address'],

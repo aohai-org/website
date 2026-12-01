@@ -7,6 +7,7 @@ interface Props {
   locale: string;
 }
 const { locale } = Astro.props;
+const socials = site.socials.filter((s) => s.url);
 const d = t(locale);
 const r = site.registration;
 const year = new Date().getFullYear();
@@ -47,11 +48,13 @@ const tel = site.contact.phone.replace(/[^\d+]/g, '');
       </ul>
     </div>
 
-    <div>
+    {
+      socials.length > 0 && (
+      <div>
       <h2>{d.footer.follow}</h2>
       <ul class="socials">
         {
-          site.socials.map((s) => (
+          socials.map((s) => (
             <li>
               <a href={s.url} rel="noopener" target="_blank">
                 <SocialIcon network={s.network} />
@@ -62,6 +65,8 @@ const tel = site.contact.phone.replace(/[^\d+]/g, '');
         }
       </ul>
     </div>
+      )
+    }
   </div>
 
   <div class="wrap legal">

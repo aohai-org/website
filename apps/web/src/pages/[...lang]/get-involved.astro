@@ -7,6 +7,7 @@ import { t, href, localePaths } from '../../i18n';
 
 export const getStaticPaths = localePaths;
 const { locale } = Astro.props;
+const socials = site.socials.filter((s) => s.url);
 const d = t(locale);
 const g = d.involved;
 
@@ -23,13 +24,13 @@ const target: Record<string, string> = {
   <div class="wrap section">
     <ul class="ways">
       {
-        g.ways.map((w) => (
+        g.ways.filter((w) => w.id !== 'share' || socials.length > 0).map((w) => (
           <li id={w.id}>
             <h2>{w.title}</h2>
             <p>{w.body}</p>
             {w.id === 'share' ? (
               <ul class="socials">
-                {site.socials.map((s) => (
+                {socials.map((s) => (
                   <li>
                     <a class="btn btn-outline" href={s.url} target="_blank" rel="noopener">
                       <SocialIcon network={s.network} />
