@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { site } from '../../site.config';
+import { t, localePaths } from '../../i18n';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const d = t(locale);
+const c = d.contact;
+const tel = site.contact.phone.replace(/[^\d+]/g, '');
+---
+
+<Base locale={locale} title={c.title} description={c.intro}>
+  <PageHead title={c.title} intro={c.intro} />
+
+  <div class="wrap section grid">
+    <ContactForm locale={locale} />
+
+    <aside>
+      <h2>{c.otherHeading}</h2>
+      <dl>
+        <dt>{c.email}</dt>
+        <dd><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></dd>
+        <dt>{c.phone}</dt>
+        <dd><a href={`tel:${tel}`}>{site.contact.phone}</a><br /><span class="muted">{site.contact.hours}</span></dd>
+        <dt>{c.whatsapp}</dt>
+        <dd><a href={`https://wa.me/${site.contact.whatsapp}`}>{site.contact.phone}</a></dd>
+        <dt>{c.address}</dt>
+        <dd>{site.contact.address}</dd>
+      </dl>
+      <p class="emergency">{d.footer.emergency(site.emergency.number)}</p>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+  aside {
+    padding: 2rem;
+    background: var(--c-mist);
+    border-radius: 6px;
+  }
+  aside h2 {
+    font-size: var(--step-1);
+  }
+  dl {
+    margin: 0;
+  }
+  dt {
+    font-weight: 700;
+    margin-top: 1.1rem;
+  }
+  dd {
+    margin: 0.15rem 0 0;
+  }
+  .muted {
+    color: var(--c-muted);
+    font-size: var(--step--1);
+  }
+  .emergency {
+    margin: 1.75rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--c-line);
+    font-weight: 700;
+  }
+  @media (max-width: 52rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+/**
+ * Image slot. Pass `src` once a real photo exists; until then it renders a
+ * neutral block that describes the photo it is waiting for.
+ */
+import { site } from '../site.config';
+import { t } from '../i18n';
+
+interface Props {
+  locale: string;
+  /** What the photo should show, e.g. "Volunteers at a community meeting". */
+  subject: string;
+  src?: string;
+  alt?: string;
+  ratio?: string;
+}
+const { locale, subject, src, alt = '', ratio = '4 / 3' } = Astro.props;
+const d = t(locale);
+---
+
+{
+  src ? (
+    <img class="photo" src={src} alt={alt} loading="lazy" style={`aspect-ratio:${ratio}`} />
+  ) : (
+    <div class="photo slot" style={`aspect-ratio:${ratio}`} role="img" aria-label={subject}>
+      <img src={`${import.meta.env.BASE_URL}brand/icon-180.png`} alt="" width="72" height="72" />
+      {site.showPlaceholderNotes && (
+        <span>
+          <strong>{d.placeholder.photo}:</strong> {subject}
+        </span>
+      )}
+    </div>
+  )
+}
+
+<style>
+  .photo {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  .slot {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.9rem;
+    padding: 1.5rem;
+    text-align: center;
+    background:
+      repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--c-primary) 5%, transparent) 14px 15px),
+      var(--c-mist);
+    color: var(--c-muted);
+    font-size: 0.875rem;
+  }
+  .slot img {
+    opacity: 0.35;
+    filter: grayscale(1);
+  }
+  .slot span {
+    max-width: 28ch;
+  }
+</style>

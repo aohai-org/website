@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, href, defaultLocale } from '../i18n';
+
+const locale = defaultLocale;
+const d = t(locale);
+---
+
+<Base locale={locale} title={d.notFound.title}>
+  <div class="wrap section nf">
+    <h1>{d.notFound.title}</h1>
+    <p>{d.notFound.body}</p>
+    <a class="btn btn-primary" href={href(locale, '/')}>{d.notFound.cta}</a>
+  </div>
+</Base>
+
+<style>
+  .nf {
+    min-height: 50vh;
+  }
+</style>

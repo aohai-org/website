@@ -1,0 +1,155 @@
+---
+import { site } from '../site.config';
+import { t, href } from '../i18n';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const f = d.contact.form;
+const topics = Object.entries(f.topics);
+const [consentBefore, consentAfter = ''] = f.consent.split('{link}');
+---
+
+<form
+  class="contact-form"
+  method="post"
+  action={site.contactForm.endpoint}
+  novalidate
+  data-error-network={f.errorNetwork(site.contact.email)}
+  data-error-message={f.errorMessage}
+  data-error-consent={f.errorConsent}
+  data-sending={f.sending}
+>
+  <div class="field">
+    <label for="cf-topic">{f.topic}</label>
+    <select id="cf-topic" name="topic">
+      {topics.map(([value, label]) => <option value={value}>{label}</option>)}
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="cf-name">{f.name}</label>
+    <p class="hint" id="cf-name-hint">{f.nameHint}</p>
+    <input id="cf-name" name="name" type="text" autocomplete="name" aria-describedby="cf-name-hint" maxlength="120" />
+  </div>
+
+  <div class="field">
+    <label for="cf-reply">{f.replyTo}</label>
+    <p class="hint" id="cf-reply-hint">{f.replyToHint}</p>
+    <input id="cf-reply" name="replyTo" type="text" autocomplete="email" aria-describedby="cf-reply-hint" maxlength="200" />
+  </div>
+
+  <div class="field">
+    <label for="cf-message">{f.message}</label>
+    <p class="hint" id="cf-message-hint">{f.messageHint}</p>
+    <textarea id="cf-message" name="message" required maxlength="8000" aria-describedby="cf-message-hint cf-message-error"></textarea>
+    <p class="field-error" id="cf-message-error" hidden></p>
+  </div>
+
+  <!-- Left empty by people; bots tend to fill it. -->
+  <div class="hp" aria-hidden="true">
+    <label for="cf-website">Website</label>
+    <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="field">
+    <label class="check">
+      <input type="checkbox" name="consent" required aria-describedby="cf-consent-error" />
+      <span>
+        {consentBefore}<a href={href(locale, '/privacy/')}>{f.consentLink}</a>{consentAfter}
+      </span>
+    </label>
+    <p class="field-error" id="cf-consent-error" hidden></p>
+  </div>
+
+  <p class="form-status notice notice-error" role="alert" hidden></p>
+
+  <button class="btn btn-primary" type="submit">{f.submit}</button>
+</form>
+
+<div class="sent notice notice-ok" hidden tabindex="-1">
+  <p>{f.sent}</p>
+  <button class="btn btn-outline" type="button" data-again>{f.sendAnother}</button>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.contact-form');
+  const sent = document.querySelector<HTMLElement>('.sent');
+
+  if (form && sent) {
+    const topic = new URLSearchParams(location.search).get('topic');
+    const select = form.querySelector<HTMLSelectElement>('select[name=topic]')!;
+    if (topic && [...select.options].some((o) => o.value === topic)) select.value = topic;
+
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const label = button.textContent;
+
+    const showError = (id: string, msg: string | null) => {
+      const el = document.getElementById(id)!;
+      el.textContent = msg ?? '';
+      el.hidden = !msg;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.hidden = true;
+      const data = new FormData(form);
+      const message = String(data.get('message') ?? '').trim();
+      const consent = data.get('consent') === 'on';
+
+      showError('cf-message-error', message ? null : form.dataset.errorMessage!);
+      showError('cf-consent-error', consent ? null : form.dataset.errorConsent!);
+      if (!message) return form.querySelector<HTMLElement>('#cf-message')!.focus();
+      if (!consent) return form.querySelector<HTMLElement>('input[name=consent]')!.focus();
+
+      button.disabled = true;
+      button.textContent = form.dataset.sending!;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(data)),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        form.hidden = true;
+        sent.hidden = false;
+        sent.focus();
+      } catch {
+        status.textContent = form.dataset.errorNetwork!;
+        status.hidden = false;
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+
+    sent.querySelector('[data-again]')?.addEventListener('click', () => {
+      sent.hidden = true;
+      form.hidden = false;
+      form.querySelector<HTMLElement>('select')!.focus();
+    });
+  }
+</script>
+
+<style>
+  .contact-form {
+    max-width: 38rem;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+  }
+  .form-status {
+    margin-bottom: 1.25rem;
+  }
+  .sent {
+    max-width: 38rem;
+  }
+  .sent:focus {
+    outline: none;
+  }
+</style>

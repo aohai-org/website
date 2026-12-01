@@ -1,0 +1,199 @@
+---
+import { site } from '../site.config';
+import { t, href, stripLocale } from '../i18n';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const current = stripLocale(Astro.url.pathname);
+
+const links = [
+  { path: '/about/', label: d.nav.about },
+  { path: '/what-we-do/', label: d.nav.work },
+  { path: '/get-help/', label: d.nav.help },
+  { path: '/get-involved/', label: d.nav.involved },
+  { path: '/news/', label: d.nav.news },
+  { path: '/contact/', label: d.nav.contact },
+];
+const isCurrent = (p: string) => current === p || (p !== '/' && current.startsWith(p));
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={href(locale, '/')}>
+      <img src={`${import.meta.env.BASE_URL}brand/icon-180.png`} alt="" width="44" height="44" />
+      <span class="brand-text">
+        <span class="brand-short">{site.shortName}</span>
+        <span class="brand-long">{site.name}</span>
+      </span>
+    </a>
+
+    <nav aria-label="Main" class="nav">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list">
+        <span class="menu-open">{d.nav.menu}</span>
+        <span class="menu-close">{d.nav.close}</span>
+      </button>
+      <ul id="nav-list">
+        {
+          links.map((l) => (
+            <li>
+              <a href={href(locale, l.path)} aria-current={isCurrent(l.path) ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="nav-donate">
+          <a class="btn btn-gold" href={href(locale, '/donate/')}>{d.nav.donate}</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    document.documentElement.classList.toggle('nav-open', !open);
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--c-primary);
+    color: #fff;
+    border-bottom: 1px solid color-mix(in srgb, #fff 12%, transparent);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 4.5rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .brand img {
+    width: 44px;
+    height: 44px;
+  }
+  .brand-text {
+    display: grid;
+    line-height: 1.1;
+  }
+  .brand-short {
+    font-family: var(--font-display);
+    font-stretch: 118%;
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+    color: var(--c-accent);
+  }
+  .brand-long {
+    font-size: 0.72rem;
+    max-width: 22ch;
+    color: color-mix(in srgb, #fff 80%, var(--c-primary));
+  }
+  .nav ul {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav a:not(.btn) {
+    display: block;
+    padding: 0.5rem 0.65rem;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    border-bottom: 2px solid transparent;
+  }
+  .nav a:not(.btn):hover {
+    border-bottom-color: color-mix(in srgb, #fff 50%, transparent);
+  }
+  .nav a[aria-current='page'] {
+    border-bottom-color: var(--c-accent);
+  }
+  .nav-donate {
+    margin-left: 0.6rem;
+  }
+  .nav-donate .btn {
+    min-height: 2.6rem;
+    padding: 0.5rem 1.1rem;
+  }
+  .menu-toggle {
+    display: none;
+  }
+
+  @media (max-width: 62rem) {
+    .brand-long {
+      display: none;
+    }
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: 0.4rem 1rem;
+      font: inherit;
+      font-weight: 700;
+      color: #fff;
+      background: transparent;
+      border: 2px solid color-mix(in srgb, #fff 50%, transparent);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .menu-close,
+    :global(.nav-open) .menu-open {
+      display: none;
+    }
+    :global(.nav-open) .menu-close {
+      display: inline;
+    }
+    .nav ul {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 0.5rem var(--gutter) 1.5rem;
+      background: var(--c-primary);
+      border-bottom: 1px solid color-mix(in srgb, #fff 15%, transparent);
+    }
+    :global(.nav-open) .nav ul {
+      display: flex;
+    }
+    .nav a:not(.btn) {
+      padding: 0.9rem 0;
+      font-size: 1.1rem;
+      border-bottom: 1px solid color-mix(in srgb, #fff 12%, transparent);
+    }
+    .nav a[aria-current='page'] {
+      color: var(--c-accent);
+      border-bottom-color: color-mix(in srgb, #fff 12%, transparent);
+    }
+    .nav-donate {
+      margin: 1.25rem 0 0;
+    }
+    .nav-donate .btn {
+      width: 100%;
+      min-height: 3rem;
+    }
+  }
+</style>

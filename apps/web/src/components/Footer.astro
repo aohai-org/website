@@ -1,0 +1,164 @@
+---
+import { site } from '../site.config';
+import { t, href } from '../i18n';
+import SocialIcon from './SocialIcon.astro';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const r = site.registration;
+const year = new Date().getFullYear();
+
+const explore = [
+  { path: '/about/', label: d.nav.about },
+  { path: '/what-we-do/', label: d.nav.work },
+  { path: '/get-help/', label: d.nav.help },
+  { path: '/get-involved/', label: d.nav.involved },
+  { path: '/donate/', label: d.nav.donate },
+  { path: '/news/', label: d.nav.news },
+];
+const tel = site.contact.phone.replace(/[^\d+]/g, '');
+---
+
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div class="about">
+      <img src={`${import.meta.env.BASE_URL}brand/logo-full-sm.png`} alt={site.name} width="180" height="148" />
+      <p>{d.footer.tagline}</p>
+      <p class="emergency">{d.footer.emergency(site.emergency.number)}</p>
+    </div>
+
+    <nav aria-label={d.footer.explore}>
+      <h2>{d.footer.explore}</h2>
+      <ul>
+        {explore.map((l) => <li><a href={href(locale, l.path)}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div>
+      <h2>{d.footer.reach}</h2>
+      <ul>
+        <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
+        <li><a href={`tel:${tel}`}>{site.contact.phone}</a></li>
+        <li><a href={`https://wa.me/${site.contact.whatsapp}`}>{d.contact.whatsapp}</a></li>
+        <li class="addr">{site.contact.address}</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>{d.footer.follow}</h2>
+      <ul class="socials">
+        {
+          site.socials.map((s) => (
+            <li>
+              <a href={s.url} rel="noopener" target="_blank">
+                <SocialIcon network={s.network} />
+                <span class="visually-hidden">{s.network}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap legal">
+    <p>
+      {d.footer.copyright(year, site.name)}. {d.about.registrationBody(r.type, r.body, r.number)}
+    </p>
+    <a href={href(locale, '/privacy/')}>{d.footer.privacy}</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--c-ink);
+    color: color-mix(in srgb, #fff 84%, var(--c-ink));
+    padding-block: 4rem 6rem;
+    font-size: 1rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.2fr 0.8fr;
+    gap: 2.5rem;
+  }
+  .about img {
+    width: 150px;
+    margin-bottom: 1.25rem;
+  }
+  .about p {
+    max-width: 34ch;
+  }
+  .emergency {
+    color: var(--c-accent);
+    font-weight: 700;
+  }
+  h2 {
+    font-size: 1rem;
+    font-stretch: 112%;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+  a {
+    color: inherit;
+    text-decoration-color: color-mix(in srgb, #fff 35%, transparent);
+  }
+  a:hover {
+    color: #fff;
+  }
+  .addr {
+    max-width: 24ch;
+  }
+  .socials {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .socials a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid color-mix(in srgb, #fff 30%, transparent);
+    border-radius: 50%;
+  }
+  .socials a:hover {
+    border-color: var(--c-accent);
+    color: var(--c-accent);
+  }
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid color-mix(in srgb, #fff 14%, transparent);
+    font-size: 0.875rem;
+  }
+  .legal p {
+    margin: 0;
+    max-width: none;
+  }
+  @media (max-width: 56rem) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .about {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 30rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

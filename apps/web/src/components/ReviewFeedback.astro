@@ -1,0 +1,192 @@
+---
+/**
+ * Feedback button shown only in review builds (site.review.enabled).
+ * Reviewers write a comment; it is sent by WhatsApp or email together with
+ * the page and the section they were looking at. Internal tool, so the copy
+ * is not translated.
+ */
+import { site } from '../site.config';
+const { whatsapp, email } = site.review;
+---
+
+{
+  site.review.enabled && (
+    <>
+      <button class="rf-open" type="button" aria-haspopup="dialog">
+        Suggest a change
+      </button>
+      <dialog class="rf" aria-labelledby="rf-title" data-whatsapp={whatsapp} data-email={email}>
+        <form method="dialog" class="rf-form">
+          <h2 id="rf-title">Suggest a change</h2>
+          <p class="rf-where">
+            Page: <strong data-rf-page></strong> <br />
+            Section: <strong data-rf-section></strong>
+          </p>
+          <div class="field">
+            <label for="rf-name">Your name</label>
+            <input id="rf-name" name="name" type="text" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="rf-text">What should change?</label>
+            <p class="hint" id="rf-hint">Be as specific as you can, e.g. “Change the phone number to …” or “This paragraph is too long.”</p>
+            <textarea id="rf-text" name="text" aria-describedby="rf-hint" required></textarea>
+            <p class="field-error" data-rf-error hidden>Write your suggestion first.</p>
+          </div>
+          <div class="rf-actions">
+            {whatsapp && (
+              <button class="btn btn-primary" value="whatsapp">
+                Send on WhatsApp
+              </button>
+            )}
+            {email && (
+              <button class={whatsapp ? 'btn btn-outline' : 'btn btn-primary'} value="email">
+                Send by email
+              </button>
+            )}
+            <button class="rf-cancel" value="cancel" formnovalidate>
+              Cancel
+            </button>
+          </div>
+          <p class="rf-note">Your app opens with the message filled in. Press send there.</p>
+        </form>
+      </dialog>
+    </>
+  )
+}
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('dialog.rf');
+  const open = document.querySelector<HTMLButtonElement>('.rf-open');
+  if (dialog && open) {
+    const form = dialog.querySelector<HTMLFormElement>('form')!;
+    const text = form.querySelector<HTMLTextAreaElement>('#rf-text')!;
+    const err = form.querySelector<HTMLElement>('[data-rf-error]')!;
+    const pageEl = form.querySelector<HTMLElement>('[data-rf-page]')!;
+    const sectionEl = form.querySelector<HTMLElement>('[data-rf-section]')!;
+
+    // The section is the last heading that has scrolled past the top third.
+    const currentSection = () => {
+      const line = window.innerHeight / 3;
+      let found = document.querySelector('h1')?.textContent ?? '';
+      document.querySelectorAll('main h1, main h2').forEach((h) => {
+        if (h.getBoundingClientRect().top < line) found = h.textContent ?? found;
+      });
+      return found.trim();
+    };
+
+    open.addEventListener('click', () => {
+      pageEl.textContent = document.title;
+      sectionEl.textContent = currentSection() || 'Top of page';
+      err.hidden = true;
+      dialog.showModal();
+      text.focus();
+    });
+
+    form.addEventListener('submit', (e) => {
+      const via = (e.submitter as HTMLButtonElement | null)?.value;
+      if (via === 'cancel') return;
+      e.preventDefault();
+      const comment = text.value.trim();
+      if (!comment) {
+        err.hidden = false;
+        text.focus();
+        return;
+      }
+      const name = (form.elements.namedItem('name') as HTMLInputElement).value.trim();
+      const body = [
+        `Website feedback${name ? ` from ${name}` : ''}`,
+        `Page: ${document.title}`,
+        `Section: ${sectionEl.textContent}`,
+        `Link: ${location.href}`,
+        `Screen: ${window.innerWidth}×${window.innerHeight}`,
+        '',
+        comment,
+      ].join('\n');
+
+      const url =
+        via === 'whatsapp'
+          ? `https://wa.me/${dialog.dataset.whatsapp}?text=${encodeURIComponent(body)}`
+          : `mailto:${dialog.dataset.email}?subject=${encodeURIComponent(`Website feedback: ${document.title}`)}&body=${encodeURIComponent(body)}`;
+      window.location.href = url;
+      form.reset();
+      dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .rf-open {
+    position: fixed;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 60;
+    padding: 0.7rem 1.1rem;
+    border: 0;
+    border-radius: 6px;
+    background: #b4500f;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+  }
+  @media (max-width: 40rem) {
+    .rf-open {
+      left: 0;
+      bottom: 0;
+      width: 50%;
+      min-height: 3rem;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+  .rf {
+    width: min(34rem, calc(100vw - 2rem));
+    padding: 1.75rem;
+    border: 0;
+    border-radius: 8px;
+    color: var(--c-ink);
+  }
+  .rf::backdrop {
+    background: color-mix(in srgb, var(--c-ink) 55%, transparent);
+  }
+  .rf h2 {
+    font-size: var(--step-1);
+  }
+  .rf-where {
+    font-size: var(--step--1);
+    padding: 0.75rem 1rem;
+    background: var(--c-mist);
+    border-radius: 4px;
+  }
+  .rf textarea {
+    min-height: 8rem;
+  }
+  .rf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .rf-cancel {
+    margin-left: auto;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--c-primary);
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0.5rem;
+  }
+  .rf-note {
+    margin: 1rem 0 0;
+    font-size: var(--step--1);
+    color: var(--c-muted);
+  }
+  @media print {
+    .rf-open {
+      display: none;
+    }
+  }
+</style>

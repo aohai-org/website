@@ -1,0 +1,38 @@
+---
+/**
+ * Marks content that still needs real data. Renders nothing when
+ * `showPlaceholderNotes` is off in site.config.ts.
+ */
+import { site } from '../site.config';
+import { t } from '../i18n';
+
+interface Props {
+  locale: string;
+  note?: string;
+}
+const { locale, note } = Astro.props;
+const d = t(locale);
+---
+
+{
+  site.showPlaceholderNotes && (
+    <p class="ph-note" role="note">
+      <strong>{d.placeholder.note}</strong>
+      {note && <> {note}</>}
+    </p>
+  )
+}
+
+<style>
+  .ph-note {
+    margin: 0.75rem 0 1rem;
+    padding: 0.6rem 0.85rem;
+    border: 1.5px dashed #b4500f;
+    border-radius: 4px;
+    background: #fff6ec;
+    color: #6b2e05;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    max-width: 60ch;
+  }
+</style>

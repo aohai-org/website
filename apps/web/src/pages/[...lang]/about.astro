@@ -1,0 +1,161 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import PhotoSlot from '../../components/PhotoSlot.astro';
+import { site } from '../../site.config';
+import { t, localePaths } from '../../i18n';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const d = t(locale);
+const a = d.about;
+const r = site.registration;
+---
+
+<Base locale={locale} title={a.title} description={a.intro}>
+  <PageHead title={a.title} intro={a.intro} />
+
+  <section class="section">
+    <div class="wrap story">
+      <div>
+        <h2>{a.storyHeading}</h2>
+        <Placeholder locale={locale} note="Send the founding story: who started AOHAI, when, and why." />
+        {a.story.map((p) => <p>{p}</p>)}
+      </div>
+      <PhotoSlot locale={locale} subject="The founders or the first members of AOHAI" ratio="4 / 5" />
+    </div>
+  </section>
+
+  <section class="section statements">
+    <div class="wrap two">
+      <div>
+        <h2>{a.visionHeading}</h2>
+        <p class="big">{d.vision}</p>
+      </div>
+      <div>
+        <h2>{a.missionHeading}</h2>
+        <p>{d.mission}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="objectives">
+    <div class="wrap">
+      <h2>{a.objectivesHeading}</h2>
+      <p>{a.objectivesIntro}</p>
+      <ol class="objectives">
+        {d.objectives.map((o, i) => <li id={`objective-${i + 1}`}>{o}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section team-section">
+    <div class="wrap">
+      <h2>{a.teamHeading}</h2>
+      <p>{a.teamIntro}</p>
+      <Placeholder locale={locale} note="Send names, roles and a photo for each trustee and team lead." />
+      <ul class="team">
+        {
+          a.team.map((m) => (
+            <li>
+              <PhotoSlot locale={locale} subject={m.role} ratio="1 / 1" />
+              <h3>{m.name}</h3>
+              <p>{m.role}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section reg">
+    <div class="wrap">
+      <h2>{a.registrationHeading}</h2>
+      <p>{a.registrationBody(r.type, r.body, r.number)}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .statements {
+    background: var(--c-mist);
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+  .two h2,
+  .reg h2 {
+    font-size: var(--step-1);
+    color: var(--c-accent-text);
+  }
+  .big {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.4rem, 1.1rem + 1vw, 1.85rem);
+    line-height: 1.32;
+    padding-left: 1.25rem;
+    border-left: 4px solid var(--c-accent);
+  }
+  .objectives {
+    columns: 2;
+    column-gap: 4rem;
+    margin: 2rem 0 0;
+    padding-left: 2.2rem;
+  }
+  .objectives li {
+    break-inside: avoid;
+    padding: 0.6rem 0 0.6rem 0.4rem;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .objectives li::marker {
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--c-primary);
+  }
+  .objectives li:target {
+    background: color-mix(in srgb, var(--c-accent) 25%, transparent);
+  }
+  .team-section {
+    border-top: 1px solid var(--c-line);
+  }
+  .team {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  .team h3 {
+    margin: 1rem 0 0.2rem;
+  }
+  .team p {
+    margin: 0;
+    color: var(--c-muted);
+  }
+  .reg {
+    border-top: 1px solid var(--c-line);
+    padding-block: 3rem;
+  }
+  @media (max-width: 52rem) {
+    .story,
+    .two {
+      grid-template-columns: 1fr;
+    }
+    .objectives {
+      columns: 1;
+    }
+    .team {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

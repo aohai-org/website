@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { site } from '../../site.config';
+import { t, localePaths } from '../../i18n';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const d = t(locale);
+const p = d.privacy;
+// Update when the policy text changes.
+const updated = new Date('2026-12-01');
+const dateFmt = new Intl.DateTimeFormat(d.meta.htmlLang, { dateStyle: 'long' });
+---
+
+<Base locale={locale} title={p.title}>
+  <PageHead title={p.title} />
+  <div class="wrap section">
+    <div class="prose doc">
+      <p class="muted">{p.updated}: {dateFmt.format(updated)}</p>
+      <Placeholder locale={locale} note={p.reviewNote} />
+      {
+        p.sections.map((s) => (
+          <section>
+            <h2>{s.heading}</h2>
+            {s.body.map((para) => <p>{para}</p>)}
+          </section>
+        ))
+      }
+      <p>
+        <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .doc {
+    max-width: 44rem;
+  }
+  .doc h2 {
+    font-size: var(--step-1);
+    margin-top: 2.2rem;
+  }
+  .muted {
+    color: var(--c-muted);
+  }
+</style>

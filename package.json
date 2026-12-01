@@ -1,0 +1,12 @@
+{
+  "name": "aohai",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "pnpm --filter @aohai/web dev",
+    "build": "pnpm --filter @aohai/web build",
+    "preview": "pnpm --filter @aohai/web preview",
+    "check:config": "node scripts/check-config.mjs"
+  }
+}

@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import { site } from '../site.config';
+import { t } from '../i18n';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import QuickExit from '../components/QuickExit.astro';
+import ReviewFeedback from '../components/ReviewFeedback.astro';
+
+interface Props {
+  locale: string;
+  title?: string;
+  description?: string;
+}
+
+const { locale, title, description = site.description } = Astro.props;
+const d = t(locale);
+const pageTitle = title ? `${title} | ${site.shortName}` : `${site.shortName} | ${d.home.title}`;
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(`${base}brand/logo-full.png`, Astro.site).href;
+
+const c = site.theme.colors;
+const themeVars = `:root{--c-primary:${c.primary};--c-ink:${c.ink};--c-accent:${c.accent};--c-accent-text:${c.accentText};--c-paper:${c.paper};--c-mist:${c.mist};}`;
+---
+
+<!doctype html>
+<html lang={d.meta.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content={c.primary} />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${base}brand/icon-32.png`} />
+    <link rel="apple-touch-icon" href={`${base}brand/icon-180.png`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary" />
+    <style set:html={themeVars}></style>
+  </head>
+  <body class:list={{ 'review-mode': site.review.enabled }}>
+    <a class="skip" href="#main">{d.nav.skip}</a>
+    <Header locale={locale} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <QuickExit locale={locale} />
+    <ReviewFeedback />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--c-accent);
+    color: var(--c-ink);
+    font-weight: 700;
+  }
+  .skip:focus {
+    top: 1rem;
+  }
+  /* On phones the floating buttons become a bar; keep content clear of it. */
+  @media (max-width: 40rem) {
+    body {
+      padding-bottom: 3rem;
+    }
+  }
+</style>

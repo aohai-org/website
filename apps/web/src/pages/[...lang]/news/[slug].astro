@@ -1,0 +1,51 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { site, type Locale } from '../../../site.config';
+import { t, href, defaultLocale } from '../../../i18n';
+import { getNews } from '../../../lib/news';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const { code } of site.i18n.locales) {
+    for (const post of await getNews(code)) {
+      paths.push({
+        params: { lang: code === defaultLocale ? undefined : code, slug: post.slug },
+        props: { locale: code as Locale, post },
+      });
+    }
+  }
+  return paths;
+}
+
+const { locale, post } = Astro.props;
+const d = t(locale);
+const { Content } = await render(post);
+const dateFmt = new Intl.DateTimeFormat(d.meta.htmlLang, { dateStyle: 'long' });
+---
+
+<Base locale={locale} title={post.data.title} description={post.data.summary}>
+  <article class="wrap section post">
+    <a href={href(locale, '/news/')}>{d.news.back}</a>
+    <h1>{post.data.title}</h1>
+    <time datetime={post.data.date.toISOString()}>{dateFmt.format(post.data.date)}</time>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .post {
+    max-width: 46rem;
+  }
+  .post h1 {
+    font-size: var(--step-3);
+    margin-top: 1.5rem;
+  }
+  time {
+    display: block;
+    color: var(--c-muted);
+    margin-bottom: 2rem;
+  }
+</style>

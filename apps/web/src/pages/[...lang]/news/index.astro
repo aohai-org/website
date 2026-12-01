@@ -1,0 +1,76 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import { t, href, localePaths } from '../../../i18n';
+import { getNews } from '../../../lib/news';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const d = t(locale);
+const n = d.news;
+const posts = await getNews(locale);
+const dateFmt = new Intl.DateTimeFormat(d.meta.htmlLang, { dateStyle: 'long' });
+---
+
+<Base locale={locale} title={n.title} description={n.intro}>
+  <PageHead title={n.title} intro={n.intro} />
+
+  <div class="wrap section">
+    {
+      posts.length === 0 ? (
+        <div class="empty">
+          <p>{n.empty}</p>
+          <a class="btn btn-outline" href={href(locale, '/get-involved/#share')}>{n.emptyCta}</a>
+        </div>
+      ) : (
+        <ul class="posts">
+          {posts.map((p) => (
+            <li>
+              <time datetime={p.data.date.toISOString()}>{dateFmt.format(p.data.date)}</time>
+              <h2>
+                <a href={href(locale, `/news/${p.slug}/`)}>{p.data.title}</a>
+              </h2>
+              <p>{p.data.summary}</p>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .empty {
+    padding: 3rem 0;
+  }
+  .empty p {
+    font-size: var(--step-1);
+    color: var(--c-muted);
+  }
+  .posts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: 50rem;
+  }
+  .posts li {
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .posts time {
+    color: var(--c-muted);
+    font-size: var(--step--1);
+  }
+  .posts h2 {
+    font-size: var(--step-2);
+    margin: 0.3rem 0 0.6rem;
+  }
+  .posts h2 a {
+    color: var(--c-ink);
+    text-decoration: none;
+  }
+  .posts h2 a:hover {
+    color: var(--c-primary);
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,302 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+
+/*
+ * Colours come from site.config.ts and are injected as --c-* variables in
+ * the base layout. Everything else is defined here.
+ */
+
+:root {
+  --font-display: 'Archivo Variable', 'Arial Narrow', sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', system-ui, sans-serif;
+
+  /* Type scale, perfect fourth (1.333) from an 18px base */
+  --step--1: 0.875rem;
+  --step-0: 1.125rem;
+  --step-1: 1.5rem;
+  --step-2: 2rem;
+  --step-3: clamp(2.1rem, 1.6rem + 2.2vw, 2.67rem);
+  --step-4: clamp(2.6rem, 1.6rem + 4.4vw, 4.2rem);
+
+  --measure: 66ch;
+  --wrap: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section: clamp(3.5rem, 8vw, 6.5rem);
+
+  --c-on-primary: #ffffff;
+  --c-line: color-mix(in srgb, var(--c-ink) 14%, transparent);
+  --c-muted: color-mix(in srgb, var(--c-ink) 72%, var(--c-paper));
+  --focus: 3px solid var(--c-accent);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  margin: 0;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 760;
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--step-4);
+}
+h2 {
+  font-size: var(--step-3);
+}
+h3 {
+  font-size: var(--step-1);
+  line-height: 1.2;
+  font-stretch: 105%;
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--c-primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: var(--focus);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.lede {
+  font-size: var(--step-1);
+  line-height: 1.45;
+  max-width: 38ch;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 3rem;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms, color 120ms, border-color 120ms;
+}
+.btn-primary {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+}
+.btn-primary:hover {
+  background: var(--c-ink);
+}
+.btn-gold {
+  background: var(--c-accent);
+  color: var(--c-ink);
+}
+.btn-gold:hover {
+  background: color-mix(in srgb, var(--c-accent) 82%, #ffffff);
+}
+.btn-ghost-light {
+  border-color: color-mix(in srgb, #ffffff 55%, transparent);
+  color: #ffffff;
+}
+.btn-ghost-light:hover {
+  border-color: #ffffff;
+  background: color-mix(in srgb, #ffffff 8%, transparent);
+}
+.btn-outline {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+}
+.btn-outline:hover {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+}
+.btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Page header used on inner pages */
+.page-head {
+  background: var(--c-primary);
+  color: #ffffff;
+  padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 4rem);
+}
+.page-head h1 {
+  max-width: 18ch;
+}
+.page-head p {
+  font-size: var(--step-1);
+  line-height: 1.45;
+  max-width: 44ch;
+  margin: 0;
+  color: color-mix(in srgb, #ffffff 86%, var(--c-primary));
+}
+
+/* Long-form text blocks */
+.prose > * + * {
+  margin-top: 0;
+}
+.prose h2 {
+  font-size: var(--step-2);
+  margin-top: 2.2em;
+}
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+/* Forms */
+.field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1.4rem;
+}
+.field label,
+.field legend {
+  font-weight: 700;
+}
+.field .hint {
+  font-size: var(--step--1);
+  color: var(--c-muted);
+  margin: 0;
+}
+.field input[type='text'],
+.field input[type='email'],
+.field input[type='number'],
+.field select,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  padding: 0.7rem 0.85rem;
+  border: 1.5px solid color-mix(in srgb, var(--c-ink) 35%, transparent);
+  border-radius: 4px;
+  background: #ffffff;
+}
+.field textarea {
+  min-height: 10rem;
+  resize: vertical;
+}
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: var(--focus);
+  outline-offset: 1px;
+  border-color: var(--c-primary);
+}
+.field-error {
+  color: #a3191f;
+  font-weight: 700;
+  font-size: var(--step--1);
+  margin: 0;
+}
+.check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+.check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1rem;
+  accent-color: var(--c-primary);
+}
+
+.notice {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--c-primary);
+  background: var(--c-mist);
+}
+.notice p:last-child {
+  margin-bottom: 0;
+}
+.notice-ok {
+  border-color: #2f7a3a;
+  background: #e8f3ea;
+}
+.notice-error {
+  border-color: #a3191f;
+  background: #fbeaea;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

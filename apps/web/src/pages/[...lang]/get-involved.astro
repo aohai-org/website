@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import SocialIcon from '../../components/SocialIcon.astro';
+import { site } from '../../site.config';
+import { t, href, localePaths } from '../../i18n';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const d = t(locale);
+const g = d.involved;
+
+const target: Record<string, string> = {
+  volunteer: href(locale, '/contact/?topic=volunteer'),
+  partner: href(locale, '/contact/?topic=partner'),
+  donate: href(locale, '/donate/'),
+};
+---
+
+<Base locale={locale} title={g.title} description={g.intro}>
+  <PageHead title={g.title} intro={g.intro} />
+
+  <div class="wrap section">
+    <ul class="ways">
+      {
+        g.ways.map((w) => (
+          <li id={w.id}>
+            <h2>{w.title}</h2>
+            <p>{w.body}</p>
+            {w.id === 'share' ? (
+              <ul class="socials">
+                {site.socials.map((s) => (
+                  <li>
+                    <a class="btn btn-outline" href={s.url} target="_blank" rel="noopener">
+                      <SocialIcon network={s.network} />
+                      <span class="cap">{s.network === 'x' ? 'X' : s.network}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <a class={w.id === 'donate' ? 'btn btn-gold' : 'btn btn-primary'} href={target[w.id]}>
+                {w.cta}
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .ways {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(2rem, 6vw, 5rem);
+  }
+  .ways > li {
+    padding-block: 2.5rem;
+    border-top: 3px solid var(--c-primary);
+  }
+  .ways > li:nth-child(n + 3) {
+    border-top-width: 1px;
+    border-top-color: var(--c-line);
+  }
+  .ways h2 {
+    font-size: var(--step-2);
+  }
+  .socials {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .cap {
+    text-transform: capitalize;
+  }
+  @media (max-width: 46rem) {
+    .ways {
+      grid-template-columns: 1fr;
+    }
+    .ways > li:nth-child(n + 2) {
+      border-top-width: 1px;
+      border-top-color: var(--c-line);
+    }
+  }
+</style>

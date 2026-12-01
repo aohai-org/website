@@ -1,0 +1,173 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import DonateWidget from '../../components/DonateWidget.astro';
+import { site } from '../../site.config';
+import { t, localePaths, formatNaira } from '../../i18n';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const d = t(locale);
+const g = d.donate;
+const r = site.registration;
+---
+
+<Base locale={locale} title={g.title} description={g.intro}>
+  <PageHead title={g.title} intro={g.intro} />
+
+  <div class="wrap section grid">
+    <div class="give">
+      <section class="panel" aria-labelledby="card-h">
+        <h2 id="card-h">{g.cardHeading}</h2>
+        <DonateWidget locale={locale} />
+      </section>
+
+      <section class="panel bank" aria-labelledby="bank-h">
+        <h2 id="bank-h">{g.bankHeading}</h2>
+        {
+          site.donate.bankAccounts.map((b) => (
+            <dl>
+              <dt>{g.bankBank}</dt>
+              <dd>{b.bank}</dd>
+              <dt>{g.bankAccountName}</dt>
+              <dd>{b.accountName}</dd>
+              <dt>{g.bankAccountNumber}</dt>
+              <dd class="acct">
+                <span>{b.accountNumber}</span>
+                <button type="button" class="copy" data-copy={b.accountNumber} data-done={g.copied}>
+                  {g.copy}
+                </button>
+              </dd>
+            </dl>
+          ))
+        }
+        <p class="note">{g.bankNote(site.contact.email)}</p>
+      </section>
+    </div>
+
+    <div class="why">
+      <h2>{g.usesHeading}</h2>
+      <Placeholder locale={locale} note={g.usesNote} />
+      <ul class="uses">
+        {
+          g.uses.map((u) => (
+            <li>
+              <strong>{formatNaira(u.amount)}</strong> {u.body}
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2>{g.trustHeading}</h2>
+      <p>{g.trustBody(r.type, r.body, r.number)}</p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    const label = btn.textContent;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy!);
+        btn.textContent = btn.dataset.done!;
+        setTimeout(() => (btn.textContent = label), 2000);
+      } catch {
+        /* Clipboard unavailable: the number is still visible to copy by hand. */
+      }
+    });
+  });
+</script>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .give {
+    display: grid;
+    gap: 2rem;
+  }
+  .panel {
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-top: 5px solid var(--c-accent);
+    border-radius: 6px;
+  }
+  .panel h2 {
+    font-size: var(--step-1);
+    margin-bottom: 1.25rem;
+  }
+  .bank {
+    border-top-color: var(--c-primary);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.6rem 1.5rem;
+    margin: 0 0 1.25rem;
+  }
+  dt {
+    color: var(--c-muted);
+  }
+  dd {
+    margin: 0;
+    font-weight: 700;
+  }
+  .acct {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    letter-spacing: 0.04em;
+  }
+  .copy {
+    font: inherit;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    letter-spacing: 0;
+    padding: 0.3rem 0.7rem;
+    border: 1.5px solid var(--c-primary);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--c-primary);
+    cursor: pointer;
+  }
+  .note {
+    font-size: var(--step--1);
+    color: var(--c-muted);
+    margin: 0;
+  }
+  .why h2 {
+    font-size: var(--step-2);
+  }
+  .why h2 + * {
+    margin-top: 0;
+  }
+  .uses {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 3rem;
+  }
+  .uses li {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .uses strong {
+    display: block;
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    font-size: 1.5rem;
+    color: var(--c-primary);
+  }
+  @media (max-width: 56rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

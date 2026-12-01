@@ -1,0 +1,247 @@
+---
+/**
+ * Card / bank / USSD donations through Paystack Inline.
+ * The Paystack script is loaded only when someone presses Donate, so ordinary
+ * visitors never make a request to a third party.
+ */
+import { site } from '../site.config';
+import { t, formatNaira } from '../i18n';
+import Placeholder from './Placeholder.astro';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const g = d.donate;
+const { presets, minimum, paystackPublicKey, currency } = site.donate;
+const hasKey = paystackPublicKey.length > 0;
+// In preview mode the form is shown (disabled) so the layout can be reviewed
+// before the Paystack account exists.
+const enabled = hasKey || site.showPlaceholderNotes;
+const defaultAmount = presets[1] ?? presets[0];
+---
+
+{
+  enabled ? (
+    <>
+    {!hasKey && <Placeholder locale={locale} note="Add the Paystack public key in site.config.ts to switch on card payments." />}
+    <form
+      class="donate-form"
+      novalidate
+      data-key={paystackPublicKey}
+      data-currency={currency}
+      data-minimum={minimum}
+      data-label={g.submit('{amount}')}
+      data-label-empty={g.submitNoAmount}
+      data-min-error={g.minimumError(formatNaira(minimum))}
+      data-email-error={g.emailError}
+      data-processing={g.processing}
+      data-success={g.success}
+      data-cancelled={g.cancelled}
+      data-failed={g.failed}
+      data-org={site.name}
+    >
+      <fieldset class="field amounts">
+        <legend>{g.amountLabel}</legend>
+        <div class="amount-grid">
+          {presets.map((a) => (
+            <label class="amount">
+              <input type="radio" name="preset" value={a} checked={a === defaultAmount} />
+              <span>{formatNaira(a)}</span>
+            </label>
+          ))}
+          <label class="amount">
+            <input type="radio" name="preset" value="custom" />
+            <span>{g.customLabel}</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="field custom" hidden>
+        <label for="dn-custom">{g.customLabel} (₦)</label>
+        <input id="dn-custom" name="custom" type="number" inputmode="numeric" min={minimum} step="100" aria-describedby="dn-amount-error" />
+        <p class="field-error" id="dn-amount-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="dn-name">{g.nameLabel}</label>
+        <input id="dn-name" name="name" type="text" autocomplete="name" />
+      </div>
+
+      <div class="field">
+        <label for="dn-email">{g.emailLabel}</label>
+        <p class="hint" id="dn-email-hint">{g.emailHint}</p>
+        <input id="dn-email" name="email" type="email" autocomplete="email" required aria-describedby="dn-email-hint dn-email-error" />
+        <p class="field-error" id="dn-email-error" hidden></p>
+      </div>
+
+      <p class="donate-status notice" role="status" hidden></p>
+
+      <button class="btn btn-gold submit" type="submit" disabled={!hasKey}>{g.submit(formatNaira(defaultAmount))}</button>
+      <p class="secured">{g.securedBy}</p>
+    </form>
+    </>
+  ) : (
+    <p class="notice">{g.cardUnavailable}</p>
+  )
+}
+
+<script>
+  type PaystackPopInstance = {
+    newTransaction(opts: Record<string, unknown>): void;
+  };
+  declare global {
+    interface Window {
+      PaystackPop?: new () => PaystackPopInstance;
+    }
+  }
+
+  const form = document.querySelector<HTMLFormElement>('.donate-form');
+  if (form) {
+    const ds = form.dataset;
+    const min = Number(ds.minimum);
+    const fmt = new Intl.NumberFormat('en-NG', { style: 'currency', currency: ds.currency, maximumFractionDigits: 0 });
+    const customWrap = form.querySelector<HTMLElement>('.custom')!;
+    const customInput = form.querySelector<HTMLInputElement>('#dn-custom')!;
+    const emailInput = form.querySelector<HTMLInputElement>('#dn-email')!;
+    const button = form.querySelector<HTMLButtonElement>('.submit')!;
+    const status = form.querySelector<HTMLElement>('.donate-status')!;
+
+    const amount = () => {
+      const preset = (form.querySelector<HTMLInputElement>('input[name=preset]:checked') ?? { value: '' }).value;
+      return preset === 'custom' ? Math.round(Number(customInput.value) || 0) : Number(preset);
+    };
+    const refresh = () => {
+      const custom = form.querySelector<HTMLInputElement>('input[value=custom]')!.checked;
+      customWrap.hidden = !custom;
+      const a = amount();
+      button.textContent = a >= min ? ds.label!.replace('{amount}', fmt.format(a)) : ds.labelEmpty!;
+    };
+    const fieldError = (id: string, msg: string | null) => {
+      const el = document.getElementById(id)!;
+      el.textContent = msg ?? '';
+      el.hidden = !msg;
+    };
+    const setStatus = (msg: string, kind: 'ok' | 'error' | '') => {
+      status.textContent = msg;
+      status.className = `donate-status notice${kind ? ` notice-${kind}` : ''}`;
+      status.hidden = !msg;
+    };
+
+    form.addEventListener('change', refresh);
+    customInput.addEventListener('input', refresh);
+
+    const loadPaystack = () =>
+      new Promise<void>((resolve, reject) => {
+        if (window.PaystackPop) return resolve();
+        const s = document.createElement('script');
+        s.src = 'https://js.paystack.co/v2/inline.js';
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('paystack-load'));
+        document.head.append(s);
+      });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setStatus('', '');
+      const a = amount();
+      const email = emailInput.value.trim();
+      const okAmount = a >= min;
+      const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      fieldError('dn-amount-error', okAmount ? null : ds.minError!);
+      fieldError('dn-email-error', okEmail ? null : ds.emailError!);
+      if (!okAmount) return customInput.focus();
+      if (!okEmail) return emailInput.focus();
+
+      button.disabled = true;
+      const label = button.textContent;
+      button.textContent = ds.processing!;
+      try {
+        await loadPaystack();
+        const name = String(new FormData(form).get('name') ?? '').trim();
+        new window.PaystackPop!().newTransaction({
+          key: ds.key,
+          email,
+          amount: a * 100, // kobo
+          currency: ds.currency,
+          metadata: {
+            custom_fields: [
+              { display_name: 'Donor name', variable_name: 'donor_name', value: name || 'Anonymous' },
+              { display_name: 'Purpose', variable_name: 'purpose', value: `Donation to ${ds.org}` },
+            ],
+          },
+          onSuccess: () => {
+            form.reset();
+            refresh();
+            setStatus(ds.success!, 'ok');
+          },
+          onCancel: () => setStatus(ds.cancelled!, ''),
+          onError: () => setStatus(ds.failed!, 'error'),
+        });
+      } catch {
+        setStatus(ds.failed!, 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
+</script>
+
+<style>
+  .amounts {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1.4rem;
+  }
+  .amounts legend {
+    margin-bottom: 0.6rem;
+  }
+  .amount-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.6rem;
+  }
+  .amount {
+    position: relative;
+  }
+  .amount input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+  }
+  .amount span {
+    display: grid;
+    place-items: center;
+    min-height: 3.25rem;
+    padding: 0.5rem;
+    border: 1.5px solid color-mix(in srgb, var(--c-ink) 30%, transparent);
+    border-radius: 6px;
+    background: #fff;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .amount input:checked + span {
+    background: var(--c-primary);
+    border-color: var(--c-primary);
+    color: #fff;
+  }
+  .amount input:focus-visible + span {
+    outline: var(--focus);
+    outline-offset: 2px;
+  }
+  .submit {
+    width: 100%;
+    font-size: 1.15rem;
+    min-height: 3.5rem;
+  }
+  .donate-status {
+    margin-bottom: 1rem;
+  }
+  .secured {
+    margin: 0.85rem 0 0;
+    font-size: var(--step--1);
+    color: var(--c-muted);
+  }
+</style>
