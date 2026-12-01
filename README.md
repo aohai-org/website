@@ -53,8 +53,9 @@ content shows a dashed note. Turn it off before launch.
 ## Review mode
 
 Builds with `PUBLIC_REVIEW_MODE=true` show a **Suggest a change** button on
-every page. Reviewers write a comment and send it by WhatsApp or email,
-together with the page and section they were reading. A banner at the top of
+every page. Reviewers write a comment and either create a GitHub issue
+(filled in for them, labelled `review-feedback`; they need a GitHub account) or
+send it by email, together with the page, section and build they were reading. A banner at the top of
 every page marks the site as a draft and shows which version it is, e.g.
 "Version 0.1.0, build 14 (8eae27e), 1 Dec 2026, 14:05". The build number and
 commit come from GitHub Actions automatically; raise `version` in

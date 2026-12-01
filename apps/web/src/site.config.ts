@@ -119,6 +119,13 @@ export const site = {
    */
   review: {
     enabled: import.meta.env.PUBLIC_REVIEW_MODE === 'true',
+    /**
+     * GitHub repo (owner/name) where feedback becomes an issue. Reviewers
+     * need a GitHub account; leave empty to offer email/WhatsApp only.
+     */
+    githubRepo: 'aohai-org/website',
+    /** Label added to feedback issues (applied only for repo collaborators). */
+    githubLabel: 'review-feedback',
     /** WhatsApp number that receives feedback, international format, digits only. */
     whatsapp: '',
     /** Email address that receives feedback. */

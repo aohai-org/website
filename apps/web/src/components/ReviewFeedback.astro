@@ -1,13 +1,13 @@
 ---
 /**
  * Feedback button shown only in review builds (site.review.enabled).
- * Reviewers write a comment; it is sent by WhatsApp or email together with
- * the page and the section they were looking at. Internal tool, so the copy
+ * Reviewers write a comment; it becomes a GitHub issue (or goes by email or
+ * WhatsApp) together with the page, section and build they were looking at. Internal tool, so the copy
  * is not translated.
  */
 import { site } from '../site.config';
 import { buildLabel } from '../build-info';
-const { whatsapp, email } = site.review;
+const { whatsapp, email, githubRepo, githubLabel } = site.review;
 ---
 
 {
@@ -16,7 +16,7 @@ const { whatsapp, email } = site.review;
       <button class="rf-open" type="button" aria-haspopup="dialog">
         Suggest a change
       </button>
-      <dialog class="rf" aria-labelledby="rf-title" data-whatsapp={whatsapp} data-email={email} data-build={buildLabel}>
+      <dialog class="rf" aria-labelledby="rf-title" data-whatsapp={whatsapp} data-email={email} data-repo={githubRepo} data-label={githubLabel} data-build={buildLabel}>
         <form method="dialog" class="rf-form">
           <h2 id="rf-title">Suggest a change</h2>
           <p class="rf-where">
@@ -35,13 +35,18 @@ const { whatsapp, email } = site.review;
             <p class="field-error" data-rf-error hidden>Write your suggestion first.</p>
           </div>
           <div class="rf-actions">
+            {githubRepo && (
+              <button class="btn btn-primary" value="github">
+                Create GitHub issue
+              </button>
+            )}
             {whatsapp && (
               <button class="btn btn-primary" value="whatsapp">
                 Send on WhatsApp
               </button>
             )}
             {email && (
-              <button class={whatsapp ? 'btn btn-outline' : 'btn btn-primary'} value="email">
+              <button class={githubRepo || whatsapp ? 'btn btn-outline' : 'btn btn-primary'} value="email">
                 Send by email
               </button>
             )}
@@ -49,7 +54,10 @@ const { whatsapp, email } = site.review;
               Cancel
             </button>
           </div>
-          <p class="rf-note">Your app opens with the message filled in. Press send there.</p>
+          <p class="rf-note">
+            {githubRepo && <>GitHub opens in a new tab with the issue filled in: check it and press <strong>Submit new issue</strong>. You need to be signed in to GitHub. </>}
+            {whatsapp ? 'Email and WhatsApp open your app' : 'Email opens your mail app'} with the message filled in.
+          </p>
         </form>
       </dialog>
     </>
@@ -105,6 +113,28 @@ const { whatsapp, email } = site.review;
         '',
         comment,
       ].join('\n');
+
+      if (via === 'github') {
+        const section = sectionEl.textContent ?? '';
+        const short = comment.length > 60 ? `${comment.slice(0, 57)}…` : comment;
+        const title = `Feedback: ${short}`;
+        const issue = [
+          comment,
+          '',
+          '---',
+          `**Page:** [${document.title}](${location.href})`,
+          `**Section:** ${section}`,
+          `**From:** ${name || 'Not given'}`,
+          `**Screen:** ${window.innerWidth}×${window.innerHeight}`,
+          `**Build:** ${dialog.dataset.build}`,
+        ].join('\n');
+        const params = new URLSearchParams({ title, body: issue });
+        if (dialog.dataset.label) params.set('labels', dialog.dataset.label);
+        window.open(`https://github.com/${dialog.dataset.repo}/issues/new?${params}`, '_blank', 'noopener');
+        form.reset();
+        dialog.close();
+        return;
+      }
 
       const url =
         via === 'whatsapp'
