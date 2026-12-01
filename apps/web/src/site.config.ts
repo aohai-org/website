@@ -122,7 +122,7 @@ export const site = {
     /** WhatsApp number that receives feedback, international format, digits only. */
     whatsapp: '',
     /** Email address that receives feedback. */
-    email: 'aohainitiative@gmail.com',
+    email: 'ndusunday@gmail.com',
   },
 
   i18n: {
