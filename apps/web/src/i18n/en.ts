@@ -29,14 +29,8 @@ const en = {
     skip: 'Skip to main content',
   },
 
-  quickExit: {
-    label: 'Leave this site',
-    hint: 'Opens a weather page in this tab. You can also press Esc twice.',
-  },
-
   placeholder: {
     note: 'Placeholder. Replace with real content before launch.',
-    photo: 'Photo placeholder',
   },
 
   vision:
@@ -109,7 +103,7 @@ const en = {
     title: 'Standing with people facing organized harassment and bullying',
     heroHeading: 'No one should be isolated, silenced, or left to suffer alone.',
     heroBody:
-      'AOHAI is a Nigerian advocacy initiative working to end organized harassment and all forms of bullying. We support the people it targets, and we push for justice, better laws and safer communities.',
+      'AOHAI is an international advocacy initiative working to end organized harassment and all forms of bullying. We support the people it targets, and we push for justice, better laws and safer communities.',
     heroPrimary: 'Talk to us',
     heroSecondary: 'Support our work',
 
@@ -154,7 +148,7 @@ const en = {
   about: {
     title: 'About us',
     intro:
-      'The Anti-Organized-Harassment Advocacy Initiative (AOHAI) is a registered Nigerian non-profit working against organized harassment and all forms of bullying.',
+      'The Anti-Organized-Harassment Advocacy Initiative (AOHAI) is an international non-profit, registered in Nigeria, working against organized harassment and all forms of bullying.',
     storyHeading: 'Why we started',
     story: [
       'This is where AOHAI’s founding story goes: who started it, what they saw happening, and why they decided something had to be done. Two or three short paragraphs work best.',
@@ -191,9 +185,6 @@ const en = {
     title: 'Get help',
     intro:
       'If someone, or a group of people, is deliberately making your life difficult — following you, spreading rumours, turning others against you, pushing you out of work or out of your community — this page is for you.',
-    dangerHeading: 'If you are in danger right now',
-    dangerBody: (n: string) =>
-      `Call ${n}, Nigeria’s emergency number. It is free from any phone.`,
     stepsHeading: 'What you can do',
     steps: [
       {
@@ -215,7 +206,7 @@ const en = {
     ],
     safetyHeading: 'Staying safe while you use this site',
     safetyBody:
-      'If you think someone checks your phone or computer, use a private or incognito window, or clear your browsing history after your visit. The “Leave this site” button at the bottom of the screen takes you straight to a weather page.',
+      'If you think someone checks your phone or computer, use a private or incognito window, or clear your browsing history after your visit.',
     contactCta: 'Send us a message',
     whatsappCta: 'Message us on WhatsApp',
   },
@@ -256,23 +247,15 @@ const en = {
     title: 'Donate',
     intro:
       'AOHAI is funded by people who believe nobody should face harassment alone. Your gift goes straight into our work with victims and our campaigns for change.',
-    usesHeading: 'What your gift does',
-    uses: [
-      { amount: 5000, body: 'covers transport for a victim to reach a counsellor or a lawyer.' },
-      { amount: 25000, body: 'pays for a counselling session with a qualified professional.' },
-      { amount: 50000, body: 'funds an awareness session at a school or workplace.' },
-    ],
-    usesNote:
-      'These figures are examples. Replace them with real costs from AOHAI’s programme budget.',
     cardHeading: 'Give by card, bank or USSD',
-    amountLabel: 'Choose an amount',
-    customLabel: 'Other amount',
+    amountLabel: 'Amount (₦)',
+    amountHint: 'Enter any amount you would like to give.',
     nameLabel: 'Your name (optional)',
     emailLabel: 'Email address',
     emailHint: 'Paystack sends your receipt here.',
     submit: (amount: string) => `Donate ${amount}`,
     submitNoAmount: 'Donate',
-    minimumError: (min: string) => `Enter at least ${min}.`,
+    minimumError: (min: string) => `Enter an amount of at least ${min}.`,
     emailError: 'Enter an email address so Paystack can send your receipt.',
     processing: 'Opening Paystack…',
     success: 'Thank you. Your donation went through and a receipt is on its way to your email.',
@@ -399,7 +382,6 @@ const en = {
     email: 'Email',
     phone: 'Phone',
     whatsapp: 'WhatsApp',
-    address: 'Office',
   },
 
   privacy: {
@@ -446,12 +428,11 @@ const en = {
 
   footer: {
     tagline:
-      'Working to end organized harassment and all forms of bullying in Nigeria and beyond.',
+      'Working to end organized harassment and all forms of bullying.',
     explore: 'Explore',
     reach: 'Reach us',
     follow: 'Follow us',
     privacy: 'Privacy policy',
-    emergency: (n: string) => `In danger? Call ${n}.`,
     copyright: (year: number, name: string) => `© ${year} ${name}`,
     language: 'Language',
   },

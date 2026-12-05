@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PhotoSlot from '../../components/PhotoSlot.astro';
 import EventsList from '../../components/events/EventsList';
 import { t, href, localePaths } from '../../i18n';
 
@@ -22,7 +21,7 @@ const base = import.meta.env.BASE_URL;
           <a class="btn btn-ghost-light" href={href(locale, '/donate/')}>{h.heroSecondary}</a>
         </div>
       </div>
-      <img class="crest" src={`${base}brand/logo-crest.png`} alt="" width="443" height="521" fetchpriority="high" />
+      <img class="crest" src={`${base}brand/logo-full.png`} alt="" width="791" height="651" fetchpriority="high" />
     </div>
   </section>
 
@@ -97,9 +96,8 @@ const base = import.meta.env.BASE_URL;
 
   <section class="section involved">
     <div class="wrap involved-grid">
-      <PhotoSlot locale={locale} subject="AOHAI volunteers or members together at a meeting or outreach event" />
+      <h2>{h.involvedHeading}</h2>
       <div>
-        <h2>{h.involvedHeading}</h2>
         <p>{h.involvedBody}</p>
         <a class="btn btn-outline" href={href(locale, '/get-involved/')}>{h.involvedCta}</a>
       </div>
@@ -144,7 +142,7 @@ const base = import.meta.env.BASE_URL;
     margin-top: 2rem;
   }
   .crest {
-    width: min(100%, 400px);
+    width: min(100%, 440px);
     justify-self: end;
     align-self: center;
     margin-bottom: clamp(3.5rem, 8vw, 6rem);
@@ -272,9 +270,13 @@ const base = import.meta.env.BASE_URL;
 
   .involved-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(2rem, 6vw, 5rem);
-    align-items: center;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 1.5rem 4rem;
+    align-items: start;
+  }
+  .involved-grid h2 {
+    margin: 0;
+    max-width: 16ch;
   }
 
   @media (max-width: 52rem) {
@@ -286,7 +288,7 @@ const base = import.meta.env.BASE_URL;
       grid-template-columns: 1fr;
     }
     .crest {
-      width: 180px;
+      width: 220px;
       justify-self: start;
       order: -1;
       margin: 0 0 -1rem;

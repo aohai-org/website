@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Placeholder from '../../components/Placeholder.astro';
-import PhotoSlot from '../../components/PhotoSlot.astro';
 import { site } from '../../site.config';
 import { t, localePaths } from '../../i18n';
 
@@ -23,7 +22,6 @@ const r = site.registration;
         <Placeholder locale={locale} note="Send the founding story: who started AOHAI, when, and why." />
         {a.story.map((p) => <p>{p}</p>)}
       </div>
-      <PhotoSlot locale={locale} subject="The founders or the first members of AOHAI" ratio="4 / 5" />
     </div>
   </section>
 
@@ -54,12 +52,11 @@ const r = site.registration;
     <div class="wrap">
       <h2>{a.teamHeading}</h2>
       <p>{a.teamIntro}</p>
-      <Placeholder locale={locale} note="Send names, roles and a photo for each trustee and team lead." />
+      <Placeholder locale={locale} note="Send the name and role of each trustee and team lead." />
       <ul class="team">
         {
           a.team.map((m) => (
             <li>
-              <PhotoSlot locale={locale} subject={m.role} ratio="1 / 1" />
               <h3>{m.name}</h3>
               <p>{m.role}</p>
             </li>
@@ -78,11 +75,8 @@ const r = site.registration;
 </Base>
 
 <style>
-  .story {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: clamp(2rem, 6vw, 5rem);
-    align-items: start;
+  .story > div {
+    max-width: 46rem;
   }
   .statements {
     background: var(--c-mist);
@@ -135,8 +129,12 @@ const r = site.registration;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 2rem;
   }
+  .team li {
+    padding: 1.25rem 0 0;
+    border-top: 3px solid var(--c-primary);
+  }
   .team h3 {
-    margin: 1rem 0 0.2rem;
+    margin: 0 0 0.2rem;
   }
   .team p {
     margin: 0;
@@ -147,7 +145,6 @@ const r = site.registration;
     padding-block: 3rem;
   }
   @media (max-width: 52rem) {
-    .story,
     .two {
       grid-template-columns: 1fr;
     }

@@ -14,22 +14,20 @@ lists the placeholder values that remain in `site.config.ts`.
       take payments from abroad, e.g. the diaspora.
 - [ ] Paystack **public key** → `donate.paystackPublicKey`.
 - [ ] Bank name and account number → `donate.bankAccounts`.
-- [ ] Real costs for the "What your gift does" examples (Donate page).
 - [ ] Decide whether to offer monthly giving (needs Paystack plans; not built yet).
 
 ## Organisation details
 
 - [ ] CAC/IT registration number → `registration.number`.
-- [ ] Org email, phone, WhatsApp number, office address and hours.
+- [ ] Org email, phone, WhatsApp number and hours.
 - [ ] Social media profile links.
 - [ ] Domain name.
 
 ## Content
 
 - [ ] Founding story (About page).
-- [ ] Trustees and team: names, roles, photos.
+- [ ] Trustees and team: names and roles.
 - [ ] One or two concrete activities per programme area (What we do page).
-- [ ] Photos of real people and events.
 - [ ] Logo source file (SVG or high-resolution PNG with transparent
       background). The current files are cut from a WhatsApp JPEG.
 - [ ] Privacy policy reviewed against the Nigeria Data Protection Act 2023.

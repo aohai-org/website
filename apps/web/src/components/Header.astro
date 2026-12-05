@@ -24,7 +24,7 @@ const isCurrent = (p: string) => current === p || (p !== '/' && current.startsWi
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href={href(locale, '/')}>
-      <img src={`${import.meta.env.BASE_URL}brand/icon-180.png`} alt="" width="44" height="44" />
+      <img src={`${import.meta.env.BASE_URL}brand/logo-full-sm.png`} alt="" width="58" height="48" />
       <span class="brand-text">
         <span class="brand-short">{site.shortName}</span>
         <span class="brand-long">{site.name}</span>
@@ -87,8 +87,8 @@ const isCurrent = (p: string) => current === p || (p !== '/' && current.startsWi
     text-decoration: none;
   }
   .brand img {
-    width: 44px;
-    height: 44px;
+    width: auto;
+    height: 48px;
   }
   .brand-text {
     display: grid;

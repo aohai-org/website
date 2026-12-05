@@ -1,10 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import Placeholder from '../../components/Placeholder.astro';
 import DonateWidget from '../../components/DonateWidget.astro';
 import { site } from '../../site.config';
-import { t, localePaths, formatNaira } from '../../i18n';
+import { t, localePaths } from '../../i18n';
 
 export const getStaticPaths = localePaths;
 const { locale } = Astro.props;
@@ -47,18 +46,6 @@ const r = site.registration;
     </div>
 
     <div class="why">
-      <h2>{g.usesHeading}</h2>
-      <Placeholder locale={locale} note={g.usesNote} />
-      <ul class="uses">
-        {
-          g.uses.map((u) => (
-            <li>
-              <strong>{formatNaira(u.amount)}</strong> {u.body}
-            </li>
-          ))
-        }
-      </ul>
-
       <h2>{g.trustHeading}</h2>
       <p>{g.trustBody(r.type, r.body, r.number)}</p>
     </div>
@@ -148,22 +135,6 @@ const r = site.registration;
   }
   .why h2 + * {
     margin-top: 0;
-  }
-  .uses {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 3rem;
-  }
-  .uses li {
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--c-line);
-  }
-  .uses strong {
-    display: block;
-    font-family: var(--font-display);
-    font-stretch: 112%;
-    font-size: 1.5rem;
-    color: var(--c-primary);
   }
   @media (max-width: 56rem) {
     .grid {

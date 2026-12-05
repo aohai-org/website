@@ -10,7 +10,6 @@ const patterns = [
   [/example\.org/, 'placeholder email'],
   [/0000/, 'placeholder number'],
   [/'Bank name'/, 'placeholder bank'],
-  [/Office address/, 'placeholder address'],
   [/url: ''/, 'social profile not set (hidden)'],
   [/paystackPublicKey: ''/, 'Paystack public key not set'],
   [/showPlaceholderNotes: true/, 'placeholder notes are switched on'],

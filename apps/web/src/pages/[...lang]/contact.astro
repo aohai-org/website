@@ -27,10 +27,7 @@ const tel = site.contact.phone.replace(/[^\d+]/g, '');
         <dd><a href={`tel:${tel}`}>{site.contact.phone}</a><br /><span class="muted">{site.contact.hours}</span></dd>
         <dt>{c.whatsapp}</dt>
         <dd><a href={`https://wa.me/${site.contact.whatsapp}`}>{site.contact.phone}</a></dd>
-        <dt>{c.address}</dt>
-        <dd>{site.contact.address}</dd>
       </dl>
-      <p class="emergency">{d.footer.emergency(site.emergency.number)}</p>
     </aside>
   </div>
 </Base>
@@ -63,12 +60,6 @@ const tel = site.contact.phone.replace(/[^\d+]/g, '');
   .muted {
     color: var(--c-muted);
     font-size: var(--step--1);
-  }
-  .emergency {
-    margin: 1.75rem 0 0;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--c-line);
-    font-weight: 700;
   }
   @media (max-width: 52rem) {
     .grid {

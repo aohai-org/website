@@ -29,7 +29,6 @@ const tel = site.contact.phone.replace(/[^\d+]/g, '');
     <div class="about">
       <img src={`${import.meta.env.BASE_URL}brand/logo-full-sm.png`} alt={site.name} width="180" height="148" />
       <p>{d.footer.tagline}</p>
-      <p class="emergency">{d.footer.emergency(site.emergency.number)}</p>
     </div>
 
     <nav aria-label={d.footer.explore}>
@@ -45,7 +44,6 @@ const tel = site.contact.phone.replace(/[^\d+]/g, '');
         <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
         <li><a href={`tel:${tel}`}>{site.contact.phone}</a></li>
         <li><a href={`https://wa.me/${site.contact.whatsapp}`}>{d.contact.whatsapp}</a></li>
-        <li class="addr">{site.contact.address}</li>
       </ul>
     </div>
 
@@ -97,10 +95,6 @@ const tel = site.contact.phone.replace(/[^\d+]/g, '');
   .about p {
     max-width: 34ch;
   }
-  .emergency {
-    color: var(--c-accent);
-    font-weight: 700;
-  }
   h2 {
     font-size: 1rem;
     font-stretch: 112%;
@@ -120,9 +114,6 @@ const tel = site.contact.phone.replace(/[^\d+]/g, '');
   }
   a:hover {
     color: #fff;
-  }
-  .addr {
-    max-width: 24ch;
   }
   .socials {
     display: flex;

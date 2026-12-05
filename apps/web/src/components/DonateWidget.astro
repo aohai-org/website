@@ -14,12 +14,11 @@ interface Props {
 const { locale } = Astro.props;
 const d = t(locale);
 const g = d.donate;
-const { presets, minimum, paystackPublicKey, currency } = site.donate;
+const { minimum, paystackPublicKey, currency } = site.donate;
 const hasKey = paystackPublicKey.length > 0;
 // In preview mode the form is shown (disabled) so the layout can be reviewed
 // before the Paystack account exists.
 const enabled = hasKey || site.showPlaceholderNotes;
-const defaultAmount = presets[1] ?? presets[0];
 ---
 
 {
@@ -42,25 +41,10 @@ const defaultAmount = presets[1] ?? presets[0];
       data-failed={g.failed}
       data-org={site.name}
     >
-      <fieldset class="field amounts">
-        <legend>{g.amountLabel}</legend>
-        <div class="amount-grid">
-          {presets.map((a) => (
-            <label class="amount">
-              <input type="radio" name="preset" value={a} checked={a === defaultAmount} />
-              <span>{formatNaira(a)}</span>
-            </label>
-          ))}
-          <label class="amount">
-            <input type="radio" name="preset" value="custom" />
-            <span>{g.customLabel}</span>
-          </label>
-        </div>
-      </fieldset>
-
-      <div class="field custom" hidden>
-        <label for="dn-custom">{g.customLabel} (₦)</label>
-        <input id="dn-custom" name="custom" type="number" inputmode="numeric" min={minimum} step="100" aria-describedby="dn-amount-error" />
+      <div class="field">
+        <label for="dn-amount">{g.amountLabel}</label>
+        <p class="hint" id="dn-amount-hint">{g.amountHint}</p>
+        <input id="dn-amount" name="amount" type="number" inputmode="numeric" min={minimum} step="1" required aria-describedby="dn-amount-hint dn-amount-error" />
         <p class="field-error" id="dn-amount-error" hidden></p>
       </div>
 
@@ -78,7 +62,7 @@ const defaultAmount = presets[1] ?? presets[0];
 
       <p class="donate-status notice" role="status" hidden></p>
 
-      <button class="btn btn-gold submit" type="submit" disabled={!hasKey}>{g.submit(formatNaira(defaultAmount))}</button>
+      <button class="btn btn-gold submit" type="submit" disabled={!hasKey}>{g.submitNoAmount}</button>
       <p class="secured">{g.securedBy}</p>
     </form>
     </>
@@ -102,19 +86,13 @@ const defaultAmount = presets[1] ?? presets[0];
     const ds = form.dataset;
     const min = Number(ds.minimum);
     const fmt = new Intl.NumberFormat('en-NG', { style: 'currency', currency: ds.currency, maximumFractionDigits: 0 });
-    const customWrap = form.querySelector<HTMLElement>('.custom')!;
-    const customInput = form.querySelector<HTMLInputElement>('#dn-custom')!;
+    const amountInput = form.querySelector<HTMLInputElement>('#dn-amount')!;
     const emailInput = form.querySelector<HTMLInputElement>('#dn-email')!;
     const button = form.querySelector<HTMLButtonElement>('.submit')!;
     const status = form.querySelector<HTMLElement>('.donate-status')!;
 
-    const amount = () => {
-      const preset = (form.querySelector<HTMLInputElement>('input[name=preset]:checked') ?? { value: '' }).value;
-      return preset === 'custom' ? Math.round(Number(customInput.value) || 0) : Number(preset);
-    };
+    const amount = () => Math.round(Number(amountInput.value) || 0);
     const refresh = () => {
-      const custom = form.querySelector<HTMLInputElement>('input[value=custom]')!.checked;
-      customWrap.hidden = !custom;
       const a = amount();
       button.textContent = a >= min ? ds.label!.replace('{amount}', fmt.format(a)) : ds.labelEmpty!;
     };
@@ -129,8 +107,7 @@ const defaultAmount = presets[1] ?? presets[0];
       status.hidden = !msg;
     };
 
-    form.addEventListener('change', refresh);
-    customInput.addEventListener('input', refresh);
+    amountInput.addEventListener('input', refresh);
 
     const loadPaystack = () =>
       new Promise<void>((resolve, reject) => {
@@ -151,7 +128,7 @@ const defaultAmount = presets[1] ?? presets[0];
       const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       fieldError('dn-amount-error', okAmount ? null : ds.minError!);
       fieldError('dn-email-error', okEmail ? null : ds.emailError!);
-      if (!okAmount) return customInput.focus();
+      if (!okAmount) return amountInput.focus();
       if (!okEmail) return emailInput.focus();
 
       button.disabled = true;
@@ -190,47 +167,6 @@ const defaultAmount = presets[1] ?? presets[0];
 </script>
 
 <style>
-  .amounts {
-    border: 0;
-    padding: 0;
-    margin: 0 0 1.4rem;
-  }
-  .amounts legend {
-    margin-bottom: 0.6rem;
-  }
-  .amount-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
-    gap: 0.6rem;
-  }
-  .amount {
-    position: relative;
-  }
-  .amount input {
-    position: absolute;
-    opacity: 0;
-    inset: 0;
-  }
-  .amount span {
-    display: grid;
-    place-items: center;
-    min-height: 3.25rem;
-    padding: 0.5rem;
-    border: 1.5px solid color-mix(in srgb, var(--c-ink) 30%, transparent);
-    border-radius: 6px;
-    background: #fff;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .amount input:checked + span {
-    background: var(--c-primary);
-    border-color: var(--c-primary);
-    color: #fff;
-  }
-  .amount input:focus-visible + span {
-    outline: var(--focus);
-    outline-offset: 2px;
-  }
   .submit {
     width: 100%;
     font-size: 1.15rem;

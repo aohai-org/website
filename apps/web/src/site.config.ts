@@ -63,7 +63,6 @@ export const site = {
     phone: '+234 800 000 0000',
     /** WhatsApp number in international format, digits only. */
     whatsapp: '2348000000000',
-    address: 'Office address, Abuja, FCT, Nigeria',
     /** Shown beside the phone number. */
     hours: 'Monday to Friday, 9am to 5pm',
   },
@@ -81,11 +80,6 @@ export const site = {
     number: 'IT-000000',
   },
 
-  /** Emergency line shown on the Get Help page and in the footer. */
-  emergency: {
-    number: '112',
-  },
-
   contactForm: {
     /** Cloudflare Pages Function that emails the org inbox. */
     endpoint: '/api/contact',
@@ -93,8 +87,6 @@ export const site = {
 
   donate: {
     currency: 'NGN',
-    /** Suggested amounts in naira. */
-    presets: [5000, 10000, 25000, 50000],
     minimum: 1000,
     /**
      * Paystack public key (starts with pk_live_ or pk_test_). Public keys are

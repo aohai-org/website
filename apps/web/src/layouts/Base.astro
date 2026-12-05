@@ -4,7 +4,6 @@ import { site } from '../site.config';
 import { t } from '../i18n';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import QuickExit from '../components/QuickExit.astro';
 import ReviewFeedback from '../components/ReviewFeedback.astro';
 import DraftBanner from '../components/DraftBanner.astro';
 
@@ -53,7 +52,6 @@ const themeVars = `:root{--c-primary:${c.primary};--c-ink:${c.ink};--c-accent:${
       <slot />
     </main>
     <Footer locale={locale} />
-    <QuickExit locale={locale} />
     <ReviewFeedback />
   </body>
 </html>
@@ -74,7 +72,7 @@ const themeVars = `:root{--c-primary:${c.primary};--c-ink:${c.ink};--c-accent:${
   }
   /* On phones the floating buttons become a bar; keep content clear of it. */
   @media (max-width: 40rem) {
-    body {
+    :global(body.review-mode) {
       padding-bottom: 3rem;
     }
   }
